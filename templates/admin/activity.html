@@ -1,0 +1,22 @@
+{% extends 'admin/base.html' %}{% from 'admin/_macros.html' import pager with context %}{% block content %}
+<div class="toolbar">
+  <form class="filters" method="get" action="{{ base }}/activity">
+    <input type="search" name="q" placeholder="Search user, action, target, IP" value="{{ f.q }}" aria-label="Search">
+    <select name="kind" aria-label="Type"><option value="">All types</option>{% for k in ['auth','request','review','user','role','security'] %}<option value="{{ k }}" {{ ('selected' if f.kind == k else '') }}>{{ k }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">Filter</button>
+  </form>
+</div>
+<div class="card flush"><div class="table-wrap">
+<table>
+  <thead><tr><th>When</th><th>User</th><th>Action</th><th>Target</th><th>Detail</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for l in rows %}
+    <tr class="{{ 'warn' if l.action|warnrow else '' }}">
+      <td>{{ fmtDT(l.ts) }}</td><td>{{ l.user_email or 'visitor / system' }}</td><td><code>{{ l.action }}</code></td><td>{{ l.target }}</td><td>{{ l.detail }}</td><td>{{ l.ip }}</td>
+    </tr>
+  {% endfor %}
+  {% if not rows|length %}<tr><td colspan="6" class="empty">No activity.</td></tr>{% endif %}
+  </tbody>
+</table></div></div>
+{{ pager(pg, base ~ '/activity', qs) }}
+{% endblock %}

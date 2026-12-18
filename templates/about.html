@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>About</span></nav>
+  <h1>About 412 Appliance Repair</h1>
+  <p class="lead">We repair household appliances for Pittsburgh families. Our approach is simple: find the real problem, explain it plainly, and charge a fair price.</p>
+</div></section>
+<section class="section"><div class="wrap two-col">
+  <div>
+    <h2>How we work</h2>
+    <ul class="checks">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Diagnose first.</strong> We identify the actual fault instead of swapping parts and hoping.</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Price before repair.</strong> You approve the cost before we begin.</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Honest advice.</strong> If replacing is smarter than repairing, we say so.</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Respect for your home.</strong> We protect floors, clean up and test before we leave.</li>
+      {% if B.claims.warranty %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Backed repairs.</strong> {{ B.claims.warrantyText }}.</li>{% endif %}
+      {% if B.claims.licensedInsured %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>Licensed &amp; insured.</strong></li>{% endif %}
+      {% if B.claims.yearsInBusiness > 0 %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <strong>{{ B.claims.yearsInBusiness }} years</strong> serving Pittsburgh.</li>{% endif %}
+    </ul>
+    <p><a class="btn btn-primary" href="/request-repair">Request a repair</a></p>
+  </div>
+  <div>{{ photo('about', 'Bright kitchen with stainless steel appliances', ratio='4/3') }}</div>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <h2 id="photo-credits">Photo credits</h2>
+  <p class="sub-lead">Some images on this site are illustrative stock or community photos, not pictures of our own jobs.</p>
+  <ul class="credits">
+    <li>Laundry room: Franco Debartolo on <a href="https://unsplash.com/photos/DB45fWkHRDc" rel="noopener" target="_blank">Unsplash</a></li>
+    <li>Kitchen: Elias Storm on <a href="https://unsplash.com/photos/HDhMDEo9mps" rel="noopener" target="_blank">Unsplash</a></li>
+    <li>Repair photos: Bulat843 and Gustavo Fring on <a href="https://www.pexels.com/@bulat843-1243575272/" rel="noopener" target="_blank">Pexels</a> (<a href="https://www.pexels.com/@gustavo-fring/" rel="noopener" target="_blank">Gustavo Fring</a>)</li>
+    <li>South Side Slopes: Cbaile19, <a href="https://commons.wikimedia.org/wiki/File:Houses_on_the_South_Side_Slopes,_2022-09-20,_with_Oakland_in_the_background.jpg" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0)</li>
+    <li>Point Fountain: Cbaile19, <a href="https://commons.wikimedia.org/wiki/File:Point_Fountain,_2024-09-11-2.jpg" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0)</li>
+    <li>Downtown from the Duquesne Incline: Dllu, <a href="https://commons.wikimedia.org/wiki/File:Downtown_Pittsburgh_from_Duquesne_Incline_in_the_morning.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a> (cropped)</li>
+  </ul>
+</div></section>
+{% endblock %}

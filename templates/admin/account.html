@@ -1,0 +1,32 @@
+{% extends 'admin/base.html' %}{% block content %}
+<div class="grid two">
+  <section class="card">
+    <h2>Profile</h2>
+    <form method="post" action="{{ base }}/account/profile" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <label>Name<input name="name" value="{{ u.name }}" maxlength="80" required></label>
+      <label>Email<input value="{{ u.email }}" disabled></label>
+      <label>Role<input value="{{ u.role_name }}" disabled></label>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Security</h2>
+    <p><strong>Password</strong><br><a class="btn small" href="{{ base }}/account/password">Change password</a></p>
+    <p><strong>Two-factor authentication</strong><br>
+      {% if u.totp_enabled %}<span class="badge s-completed">On</span> <a class="btn small" href="{{ base }}/account/2fa">Manage</a>
+      {% else %}<span class="badge s-spam">Not set up</span> <a class="btn small primary" href="{{ base }}/account/2fa">Set up now</a>{% endif %}</p>
+  </section>
+</div>
+<section class="card">
+  <header class="row-between"><h2>Signed-in devices</h2>
+    {% if sessions|length > 1 %}<form method="post" action="{{ base }}/account/sessions/revoke"><input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="sid" value="others"><button class="btn small">Sign out all other devices</button></form>{% endif %}</header>
+  <div class="table-wrap"><table><thead><tr><th>Device</th><th>IP</th><th>Last active</th><th></th></tr></thead><tbody>
+  {% for s in sessions %}
+    <tr><td>{{ (s.ua or 'Unknown')[:70] }}{% if s.id == sess.id %} <span class="badge s-completed">This device</span>{% endif %}</td><td>{{ s.ip }}</td><td>{{ s.last_seen|ts_dt }}</td>
+      <td>{% if s.id != sess.id %}<form method="post" action="{{ base }}/account/sessions/revoke"><input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="sid" value="{{ s.id }}"><button class="btn small">Sign out</button></form>{% endif %}</td></tr>
+  {% endfor %}</tbody></table></div>
+</section>
+<section class="card"><h2>Your recent activity</h2>
+  <ul class="timeline">{% for l in recent %}<li><small class="muted">{{ fmtDT(l.ts) }}</small> <code>{{ l.action }}</code> <span class="muted">{{ l.target }}</span></li>{% endfor %}</ul></section>
+{% endblock %}

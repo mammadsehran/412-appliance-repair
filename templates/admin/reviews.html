@@ -1,0 +1,45 @@
+{% extends 'admin/base.html' %}{% block content %}
+<div class="toolbar">
+  <div class="seg" role="group" aria-label="Review status">
+    {% for s in ['pending','approved','hidden'] %}<a class="{{ ('on' if status == s else '') }}" href="{{ base }}/reviews?status={{ s }}">{{ s|capitalize }} ({{ counts.get(s, 0) }})</a>{% endfor %}
+  </div>
+</div>
+{% for r in rows %}
+<article class="card review-admin">
+  <header><strong>{{ r.author }}</strong> <span class="stars-txt" aria-label="{{ r.rating }} of 5">{{ '★' * r.rating }}<span class="off">{{ '★' * (5 - r.rating) }}</span></span>
+    <small class="muted">{{ fmtDT(r.created_at) }} &middot; {{ r.source }}{% if r.service %} &middot; {{ r.service }}{% endif %}{% if r.city %} &middot; {{ r.city }}{% endif %}</small></header>
+  <p class="pre">{{ r.body }}</p>
+  {% if can('reviews.moderate') %}
+  <div class="actions">
+    {% if r.status != 'approved' %}<form method="post" action="{{ base }}/reviews/{{ r.id }}/approve"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn primary small">Approve &amp; publish</button></form>{% endif %}
+    {% if r.status != 'hidden' %}<form method="post" action="{{ base }}/reviews/{{ r.id }}/hide"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn small">Hide</button></form>{% endif %}
+    <form method="post" action="{{ base }}/reviews/{{ r.id }}/delete" data-confirm="Delete this review permanently?"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn danger small">Delete</button></form>
+  </div>
+  <form method="post" action="{{ base }}/reviews/{{ r.id }}/reply" class="stack reply-form">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label>Public reply<textarea name="reply" rows="2" maxlength="800">{{ r.reply or '' }}</textarea></label>
+    <button class="btn small" type="submit">Save reply</button>
+  </form>
+  {% elif r.reply %}<p class="muted">Reply: {{ r.reply }}</p>{% endif %}
+</article>
+{% endfor %}
+{% if not rows|length %}<div class="card"><p class="empty">Nothing here.</p></div>{% endif %}
+{% if can('reviews.moderate') %}
+<details class="card">
+  <summary><strong>Add a review manually</strong> (for example a real Google or phone review)</summary>
+  <form method="post" action="{{ base }}/reviews/new" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <div class="grid two">
+      <label>Customer name<input name="author" maxlength="60" required></label>
+      <label>City <span class="muted">(optional)</span><input name="city" maxlength="60"></label>
+      <label>Rating<select name="rating">{% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
+      <label>Source<select name="source"><option value="google">Google</option><option value="manual">Phone / in person</option></select></label>
+      <label>Appliance<select name="service"><option value="">-</option>{% for o in options %}<option>{{ o }}</option>{% endfor %}</select></label>
+    </div>
+    <label>Review text<textarea name="body" rows="4" maxlength="1200" required></textarea></label>
+    <p class="muted small">Only add reviews that real customers wrote. Fabricated reviews are illegal in the US and violate Google policy.</p>
+    <button class="btn primary" type="submit">Add &amp; publish</button>
+  </form>
+</details>
+{% endif %}
+{% endblock %}

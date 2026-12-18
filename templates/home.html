@@ -1,0 +1,108 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-tag"><i class="dot"></i> Serving the 412</span>
+      <p class="eyebrow">Pittsburgh &amp; Allegheny County</p>
+      <h1>Appliance repair in Pittsburgh, PA</h1>
+      <p class="lead">Dishwashers, dryers, washers, refrigerators, ovens and more. We find the real problem, tell you the cost first, and fix it right.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/request-repair">Request a repair</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{ B.phoneRaw }}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> {{ B.phone }}</a>
+      </div>
+      <ul class="chips">
+        {% if B.claims.upfrontPricing %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Price quoted before we start</li>{% endif %}
+        {% if B.claims.sameDayVisits %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Same-day or next-day visits when available</li>{% endif %}
+        {% if B.claims.warranty %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> {{ B.claims.warrantyText }}</li>{% endif %}
+        {% if B.claims.licensedInsured %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Licensed &amp; insured</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Why choose us">
+  <div class="wrap strip-grid">
+    <div><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><strong>Upfront pricing</strong><span>No surprise bills. You approve the cost first.</span></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><strong>Honest diagnosis</strong><span>We tell you when replacing is the smarter move.</span></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><strong>On your schedule</strong><span>Pick a time window that works for you.</span></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><strong>Repairs that last</strong><span>Quality parts and a clear warranty.</span></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <h2>Appliances we repair</h2>
+    <p class="sub-lead">Tap your appliance to see common problems and request a visit.</p>
+    <div class="cards">
+      {% for s in services %}
+      <a class="card service-card" href="/services/{{ s.slug }}">
+        <svg class="ic ic-xl" aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.signs[0] }}, {{ '' }}&hellip;</p>
+        <span class="more">See details &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Tell us what is wrong</h3><p>Send a request online or call. Share the appliance, brand and symptoms.</p></li>
+      <li><span class="num">2</span><h3>We confirm a time</h3><p>We contact you to schedule a visit in a window that suits you.</p></li>
+      <li><span class="num">3</span><h3>Diagnose, quote, repair</h3><p>We find the cause, give you the price, and repair it once you approve.</p></li>
+    </ol>
+    <div class="center"><a class="btn btn-primary btn-lg" href="/request-repair">Start your request</a></div>
+  </div>
+</section>
+
+{% include 'partials/gallery.html' %}
+{% include 'partials/area-photos.html' %}
+{% include 'partials/repair-photos.html' %}
+
+{% if reviews|length %}
+<section class="section">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    {% if stats.count %}<p class="sub-lead">{{ stars(stats.avg|round|int) }} <strong>{{ stats.avg }}</strong> average from {{ stats.count }} review{{ ('' if stats.count == 1 else 's') }}</p>{% endif %}
+    <div class="cards">
+      {% for r in reviews %}
+      <figure class="card review">
+        <div>{{ stars(r.rating) }}</div>
+        <blockquote><p>{{ r.body }}</p></blockquote>
+        <figcaption><strong>{{ r.author }}</strong>{% if r.city %}, {{ r.city }}{% endif %}{% if r.service %} &middot; {{ r.service }}{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="center"><a href="/reviews">Read all reviews</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section alt">
+  <div class="wrap two-col">
+    <div>
+      <h2>Serving Pittsburgh and nearby communities</h2>
+      <p>From Oakland, Shadyside and the North Side to the South Hills, Monroeville and Cranberry Township, we come to you.</p>
+      <p><a class="btn btn-ghost" href="/service-areas">See all service areas</a></p>
+    </div>
+    <div>
+      <h2>Common questions</h2>
+      {% for f in faqs %}
+      <details class="faq"><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>
+      {% endfor %}
+      <p><a href="/faq">More questions</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Appliance down? Let us take a look.</h2>
+    <p>Tell us what is happening and we will get back to you to schedule a visit.</p>
+    <a class="btn btn-amber btn-lg" href="/request-repair">Request a repair</a>
+  </div>
+</section>
+{% endblock %}

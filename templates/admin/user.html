@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}{% block content %}
+<p><a href="{{ base }}/users">&larr; All users</a></p>
+<div class="grid two">
+  <section class="card">
+    <h2>Profile</h2>
+    <dl class="kv">
+      <dt>Email</dt><dd>{{ u.email }}</dd>
+      <dt>Role</dt><dd>{{ u.role_name }}</dd>
+      <dt>2FA</dt><dd>{{ ('On' if u.totp_enabled else 'Not set up') }}</dd>
+      <dt>Created</dt><dd>{{ fmtDT(u.created_at) }}</dd>
+      <dt>Last sign-in</dt><dd>{{ (fmtDT(u.last_login_at) if u.last_login_at else 'Never') }}</dd>
+      <dt>Active sessions</dt><dd>{{ sessions }}</dd>
+    </dl>
+    {% if can('users.manage') %}
+    <form method="post" action="{{ base }}/users/{{ u.id }}/update" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <label>Name<input name="name" value="{{ u.name }}" maxlength="80" required></label>
+      <label>Role<select name="role_id" {{ ('disabled' if self else '') }}>{% for r in roles %}<option value="{{ r.id }}" {{ ('selected' if r.id == u.role_id else '') }}>{{ r.name }}</option>{% endfor %}</select></label>
+      {% if self %}<input type="hidden" name="role_id" value="{{ u.role_id }}">{% endif %}
+      <label class="check"><input type="checkbox" name="disabled" {{ ('checked' if u.disabled else '') }} {{ ('disabled' if self else '') }}> Disabled (cannot sign in)</label>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Security actions</h2>
+    {% if can('users.manage') and not self %}
+    <div class="actions col">
+      <form method="post" action="{{ base }}/users/{{ u.id }}/reset-password" data-confirm="Generate a new temporary password and sign this user out?"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn small">Reset password</button></form>
+      <form method="post" action="{{ base }}/users/{{ u.id }}/reset-2fa" data-confirm="Remove this user's authenticator? They must set it up again."><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn small">Reset two-factor</button></form>
+      <form method="post" action="{{ base }}/users/{{ u.id }}/sign-out"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn small">Sign out everywhere</button></form>
+    </div>
+    {% else %}<p class="muted">Manage your own password and 2FA in <a href="{{ base }}/account">My account</a>.</p>{% endif %}
+    <h3>Recent activity</h3>
+    <ul class="timeline">{% for l in log %}<li><small class="muted">{{ fmtDT(l.ts) }}</small> {{ l.action }} <span class="muted">{{ l.target }}</span></li>{% endfor %}
+    {% if not log|length %}<li class="muted">Nothing yet.</li>{% endif %}</ul>
+  </section>
+</div>
+{% endblock %}

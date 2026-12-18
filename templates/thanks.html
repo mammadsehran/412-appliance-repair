@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<section class="section"><div class="wrap narrow center">
+  <svg class="ic ic-xl ok" aria-hidden="true"><use href="#i-check"/></svg>
+  <h1>Thank you, your request was received</h1>
+  {% if ref %}<p class="lead">Your reference number is <strong>{{ ref }}</strong>.</p>{% endif %}
+  <p>We will contact you shortly to confirm a time. If it is urgent, call us at <a href="tel:{{ B.phoneRaw }}"><strong>{{ B.phone }}</strong></a>.</p>
+  <p><a class="btn btn-ghost" href="/">Back to home</a></p>
+</div></section>
+{% endblock %}

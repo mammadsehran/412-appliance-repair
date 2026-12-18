@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="wrap"><h1>Privacy policy</h1></div></section>
+<section class="section"><div class="wrap narrow prose">
+  <p><em>Draft for review. Have this policy checked by a qualified professional before launch.</em></p>
+  <h2>What we collect</h2>
+  <p>When you submit a repair request we collect your name, phone number, ZIP code, appliance details, the problem description and, if you give it, your email address. If you leave a review we collect the name and text you submit.</p>
+  <h2>How we use it</h2>
+  <p>We use this information only to contact you, schedule and perform repairs, and to publish reviews you submit after we check them. We do not sell your information.</p>
+  <h2>Website statistics</h2>
+  <p>We measure visits using cookie-free, privacy-friendly statistics. We do not store your IP address in our statistics; visits are counted with a short-lived anonymous identifier that changes every day. We honor the Do Not Track and Global Privacy Control signals.</p>
+  <h2>Retention and your choices</h2>
+  <p>You may ask us to correct or delete your request or review by contacting <a href="mailto:{{ B.email }}">{{ B.email }}</a>.</p>
+  <h2>Contact</h2>
+  <p>{{ B.legalName }}, {{ B.city }}, {{ B.state }}. <a href="mailto:{{ B.email }}">{{ B.email }}</a></p>
+</div></section>
+{% endblock %}

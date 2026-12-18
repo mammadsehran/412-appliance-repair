@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}{% block content %}
+<p class="muted">Roles decide what each user can see and do. Changes sign out users of that role so they apply immediately. You can only grant permissions you hold yourself.</p>
+{% for r in roles %}
+<section class="card">
+  <header class="row-between">
+    <h2>{{ r.name }} <small class="muted">{{ r.users }} user{{ ('' if r.users == 1 else 's') }}</small></h2>
+    {% if r.is_system %}<span class="badge s-completed">System role</span>{% endif %}
+  </header>
+  <form method="post" action="{{ base }}/roles/{{ r.id }}/save" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label>Description<input name="description" maxlength="120" value="{{ r.description }}" {{ ('disabled' if r.is_system else '') }}></label>
+    <div class="matrix">
+      {% for grp, items in groups.items() %}
+      <fieldset><legend>{{ grp }}</legend>
+        {% for p in items %}{% set has = p.key in r.perms %}{% set allowed = p.key in mine %}
+        <label class="check"><input type="checkbox" name="perm" value="{{ p.key }}" {{ ('checked' if has else '') }} {{ 'disabled' if (r.is_system or not allowed) else '' }}> {{ p.label }}</label>
+        {% if has and not r.is_system and not allowed %}<input type="hidden" name="perm" value="{{ p.key }}">{% endif %}
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+    </div>
+    {% if not r.is_system %}
+    <div class="actions"><button class="btn primary" type="submit">Save role</button></div>
+    {% endif %}
+  </form>
+  {% if not r.is_system and not r.users %}
+  <form method="post" action="{{ base }}/roles/{{ r.id }}/delete" data-confirm="Delete role {{ r.name }}?"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn danger small">Delete role</button></form>
+  {% endif %}
+</section>
+{% endfor %}
+<details class="card">
+  <summary><strong>Create a new role</strong></summary>
+  <form method="post" action="{{ base }}/roles/new" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <div class="grid two"><label>Role name<input name="name" required maxlength="40"></label><label>Description<input name="description" maxlength="120"></label></div>
+    <button class="btn primary" type="submit">Create role</button>
+  </form>
+</details>
+{% endblock %}

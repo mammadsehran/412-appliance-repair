@@ -1,0 +1,38 @@
+{% extends 'admin/base.html' %}{% block content %}
+<div class="toolbar">
+  <div class="seg" role="group" aria-label="Period">
+    {% for d in [7,30,90] %}<a class="{{ ('on' if days == d else '') }}" href="{{ base }}/analytics?days={{ d }}">Last {{ d }} days</a>{% endfor %}
+  </div>
+  <small class="muted">Cookie-free, anonymous visit counts. Bots and Do-Not-Track visitors are excluded.</small>
+</div>
+<div class="kpis">
+  <div class="kpi"><span>Page views</span><strong>{{ '{:,}'.format(totals.views) }}</strong></div>
+  <div class="kpi"><span>Visitors</span><strong>{{ '{:,}'.format(totals.visitors) }}</strong></div>
+  <div class="kpi"><span>Repair requests</span><strong>{{ totals.requests }}</strong></div>
+  <div class="kpi"><span>Request rate</span><strong>{{ totals.conversion }}%</strong><small>requests per visitor</small></div>
+  <div class="kpi"><span>Awaiting action</span><strong>{{ totals.newRequests }}</strong><small>{{ totals.pendingReviews }} review(s) to moderate</small></div>
+</div>
+<section class="card">
+  <h2>Traffic and requests</h2>
+  <div class="chart" data-chart="series" data-series="{{ series|tojson|forceescape }}" role="img" aria-label="Daily page views, visitors and requests"></div>
+  <p class="legend"><span class="k views">Page views</span> <span class="k visitors">Visitors</span> <span class="k requests">Requests</span></p>
+</section>
+<div class="grid two">
+  <section class="card"><h2>Top pages</h2>
+    <table><thead><tr><th>Page</th><th class="num">Views</th></tr></thead><tbody>
+    {% for p in topPages %}<tr><td>{{ p.path }}</td><td class="num">{{ p.views }}</td></tr>{% endfor %}
+    {% if not topPages|length %}<tr><td colspan="2" class="empty">No data yet.</td></tr>{% endif %}</tbody></table></section>
+  <section class="card"><h2>Where visitors come from</h2>
+    <table><thead><tr><th>Source</th><th class="num">Views</th></tr></thead><tbody>
+    {% for p in referrers %}<tr><td>{{ p.ref }}</td><td class="num">{{ p.views }}</td></tr>{% endfor %}
+    {% if not referrers|length %}<tr><td colspan="2" class="empty">No data yet.</td></tr>{% endif %}</tbody></table></section>
+  <section class="card"><h2>Requests by appliance</h2>
+    <div class="bars" data-chart="bars" data-bars="{{ bars_appliance|tojson|forceescape }}"></div>
+    {% if not byAppliance|length %}<p class="empty">No requests in this period.</p>{% endif %}</section>
+  <section class="card"><h2>Devices &amp; request outcomes</h2>
+    <div class="bars" data-chart="bars" data-bars="{{ bars_devices|tojson|forceescape }}"></div>
+    <h3>Request status</h3>
+    <div class="bars" data-chart="bars" data-bars="{{ bars_status|tojson|forceescape }}"></div>
+  </section>
+</div>
+{% endblock %}

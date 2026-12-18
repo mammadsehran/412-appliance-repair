@@ -1,0 +1,49 @@
+{% extends 'admin/base.html' %}{% block content %}
+<p><a href="{{ base }}/requests">&larr; All requests</a></p>
+<div class="grid two">
+  <section class="card">
+    <h2>Customer</h2>
+    <dl class="kv">
+      <dt>Reference</dt><dd>{{ r.ref }}</dd>
+      <dt>Received</dt><dd>{{ fmtDT(r.created_at) }}</dd>
+      <dt>Name</dt><dd>{{ r.name }}</dd>
+      <dt>Phone</dt><dd><a href="tel:{{ r.phone|digits }}">{{ r.phone }}</a></dd>
+      <dt>Email</dt><dd>{% if r.email %}<a href="mailto:{{ r.email }}">{{ r.email }}</a>{% else %}-{% endif %}</dd>
+      <dt>ZIP</dt><dd>{{ r.zip }}</dd>
+      <dt>Appliance</dt><dd>{{ r.appliance }}{% if r.brand %} &middot; {{ r.brand }}{% endif %}</dd>
+      <dt>Best time</dt><dd>{{ r.preferred_time or '-' }}</dd>
+      <dt>Came from</dt><dd>{{ r.source_page or '-' }}</dd>
+    </dl>
+    <h3>Problem described</h3>
+    <p class="pre">{{ r.problem }}</p>
+  </section>
+  <section class="card">
+    <h2>Handle</h2>
+    {% if can('requests.edit') %}
+    <form method="post" action="{{ base }}/requests/{{ r.id }}/update" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <label>Status<select name="status">{% for s in STATUSES %}<option value="{{ s }}" {{ ('selected' if r.status == s else '') }}>{{ STATUS_LABEL[s] }}</option>{% endfor %}</select></label>
+      <label>Assigned to<select name="assigned_to"><option value="">Unassigned</option>{% for u in staff %}<option value="{{ u.id }}" {{ ('selected' if r.assigned_to == u.id else '') }}>{{ u.name }}</option>{% endfor %}</select></label>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+    <h3>Add note</h3>
+    <form method="post" action="{{ base }}/requests/{{ r.id }}/note" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <textarea name="note" rows="3" maxlength="2000" required placeholder="Call result, quote given, parts ordered..."></textarea>
+      <button class="btn" type="submit">Add note</button>
+    </form>
+    {% else %}<p class="muted">Status: <span class="badge s-{{ r.status }}">{{ STATUS_LABEL[r.status] }}</span>. You have read-only access.</p>{% endif %}
+    <h3>Notes</h3>
+    {% if not notes|length %}<p class="muted">No notes yet.</p>{% endif %}
+    <ul class="timeline">
+      {% for n in notes %}<li><small class="muted">{{ fmtDT(n.created_at) }} &middot; {{ n.author or 'Deleted user' }}</small><p class="pre">{{ n.note }}</p></li>{% endfor %}
+    </ul>
+    {% if can('requests.delete') %}
+    <form method="post" action="{{ base }}/requests/{{ r.id }}/delete" data-confirm="Permanently delete this request and its notes?">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <button class="btn danger small" type="submit">Delete request</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

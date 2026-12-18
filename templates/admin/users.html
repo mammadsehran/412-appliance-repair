@@ -1,0 +1,33 @@
+{% extends 'admin/base.html' %}{% block content %}
+<div class="card flush"><div class="table-wrap">
+<table>
+  <thead><tr><th>User</th><th>Role</th><th>2FA</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for u in rows %}
+    <tr>
+      <td><strong>{{ u.name }}</strong><br><small class="muted">{{ u.email }}</small></td>
+      <td>{{ u.role_name }}</td>
+      <td>{{ ('On' if u.totp_enabled else 'Not set up') }}</td>
+      <td>{{ (fmtDT(u.last_login_at) if u.last_login_at else 'Never') }}</td>
+      <td>{% if u.disabled %}<span class="badge s-cancelled">Disabled</span>{% elif u.locked_until > now %}<span class="badge s-spam">Locked</span>{% else %}<span class="badge s-completed">Active</span>{% endif %}</td>
+      <td><a class="btn small" href="{{ base }}/users/{{ u.id }}">Manage</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% if can('users.manage') %}
+<details class="card">
+  <summary><strong>Add a user</strong></summary>
+  <form method="post" action="{{ base }}/users/new" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <div class="grid two">
+      <label>Full name<input name="name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" required maxlength="200"></label>
+      <label>Role<select name="role_id">{% for r in roles %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+    </div>
+    <p class="muted small">A one-time temporary password is generated. The user must change it and set up two-factor authentication on first sign-in.</p>
+    <button class="btn primary" type="submit">Create user</button>
+  </form>
+</details>
+{% endif %}
+{% endblock %}

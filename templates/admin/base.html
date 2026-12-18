@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{{ ((title ~ ' | ') if title else '') }}Admin | {{ B.name }}</title>
+{% if hasAsset('img/brand/favicon.svg') %}<link rel="icon" href="/static/img/brand/favicon.svg" type="image/svg+xml">{% endif %}
+{% if hasAsset('favicon.ico') %}<link rel="icon" href="/favicon.ico" sizes="48x48">{% endif %}
+<link rel="stylesheet" href="/static/css/admin.css?v={{ assetV }}">
+</head>
+<body class="{{ 'bare' if bare else 'app' }}">
+{% if not bare %}
+<div class="layout">
+  <aside class="sidebar" aria-label="Admin navigation">
+    <div class="side-brand">
+      {% if hasAsset('img/brand/logo-mark.svg') %}<img src="/static/img/brand/logo-mark.svg" alt="" width="34" height="34">{% endif %}
+      <span><strong>{{ B.name }}</strong><small>Admin</small></span>
+    </div>
+    <nav>
+      <ul>
+        {% for n in nav %}
+        <li><a href="{{ base }}/{{ n.key }}" class="{{ ('on' if active == n.key else '') }}" {{ ('aria-current=page' if active == n.key else '') }}>{{ n.label }}{% if n.key == 'requests' and newCount %} <span class="pill">{{ newCount }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <div class="who"><strong>{{ sess.name }}</strong><small>{{ sess.role_name }}</small></div>
+      <form method="post" action="{{ base }}/logout"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn small" type="submit">Sign out</button></form>
+      <a class="viewsite" href="/" target="_blank" rel="noopener">View website &nearr;</a>
+    </div>
+  </aside>
+  <div class="content">
+    <header class="page-head"><h1>{{ title }}</h1></header>
+    {% if flash %}<div class="flash {{ flash.type }}" role="status">{{ flash.text }}</div>{% endif %}
+{% endif %}
+
+{% block content %}{% endblock %}
+{% if not bare %}
+  </div>
+</div>
+{% endif %}
+<script src="/static/js/admin.js?v={{ assetV }}" defer></script>
+</body>
+</html>

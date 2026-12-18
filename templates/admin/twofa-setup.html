@@ -1,0 +1,18 @@
+{% extends 'admin/base.html' %}{% block content %}
+<section class="card narrow">
+  <p class="flash warn">Two-factor authentication is required for admin access.</p>
+  {% for e in errors %}<p class="flash err" role="alert">{{ e }}</p>{% endfor %}
+  <ol class="steps-list">
+    <li>Install an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Authy).</li>
+    <li>Scan this QR code, or enter the key manually.
+      <div class="qr">{{ svg|safe }}</div>
+      <p>Manual key: <code class="secret">{{ secret }}</code></p></li>
+    <li>Enter the 6-digit code the app shows.</li>
+  </ol>
+  <form method="post" action="{{ base }}/account/2fa/enable" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
+    <button class="btn primary" type="submit">Turn on two-factor</button>
+  </form>
+</section>
+{% endblock %}

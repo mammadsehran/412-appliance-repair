@@ -1,0 +1,84 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>{{ s.name }}</span></nav>
+    <div class="ph-row">
+      <svg class="ic ic-xl accent" aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg>
+      <h1>{{ s.h1 }}</h1>
+    </div>
+    <p class="lead">{{ s.intro }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="/request-repair?appliance={{ applianceFor(s.slug)|urlencode }}">Request {{ s.name|lower }}</a>
+      <a class="btn btn-ghost btn-lg" href="tel:{{ B.phoneRaw }}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> {{ B.phone }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col wide-left">
+    <div>
+      {% set rmap = {'dishwasher-repair':'repair-3','dryer-repair':'repair-2','refrigerator-freezer-repair':'repair-4','washer-repair':'repair-1','washer-dryer-combo-repair':'repair-5','oven-range-stove-repair':'repair-1','wine-cooler-repair':'repair-4'} %}
+      <div class="svc-photo">{{ photo(rmap.get(s.slug, 'repair-1'), 'Technician repairing a home appliance (illustrative photo)', ratio='4/3') }}</div>
+      <h2>Signs you need {{ s.name|lower }}</h2>
+      <ul class="checks">
+        {% for x in s.signs %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> {{ x }}</li>{% endfor %}
+      </ul>
+      <h2>What usually causes it</h2>
+      <p>{{ s.causes }}</p>
+      <h2>How we handle your repair</h2>
+      <ol class="steps compact">
+        <li><span class="num">1</span><div><h3>Request</h3><p>Tell us the brand, model and symptoms.</p></div></li>
+        <li><span class="num">2</span><div><h3>Diagnose</h3><p>We inspect the appliance and find the cause.</p></div></li>
+        <li><span class="num">3</span><div><h3>Quote &amp; approve</h3><p>You hear the price and decide before any repair starts.</p></div></li>
+        <li><span class="num">4</span><div><h3>Repair &amp; test</h3><p>We fix it, test it and tidy up.</p></div></li>
+      </ol>
+      <h2>Brands we commonly repair</h2>
+      <p class="brands">{% for b in s.brands %}<span>{{ b }}</span>{% endfor %}</p>
+      <p class="muted">Brand names are trademarks of their owners. We are an independent repair service, not affiliated with these manufacturers.</p>
+    </div>
+    <aside class="side">
+      <div class="card sticky">
+        <h3>Get your {{ s.name|lower }} fixed</h3>
+        <p>Request a visit in Pittsburgh. We will contact you to schedule.</p>
+        <a class="btn btn-primary btn-block" href="/request-repair?appliance={{ applianceFor(s.slug)|urlencode }}">Request a repair</a>
+        <a class="btn btn-ghost btn-block" href="tel:{{ B.phoneRaw }}">{{ B.phone }}</a>
+        <ul class="mini">
+          {% if B.claims.upfrontPricing %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Price quoted first</li>{% endif %}
+          {% if B.claims.warranty %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> {{ B.claims.warrantyText }}</li>{% endif %}
+          {% if B.claims.diagnosticFee %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Diagnostic: {{ B.claims.diagnosticFee }}</li>{% endif %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap narrow">
+    <h2>{{ s.name }} questions</h2>
+    {% for f in s.faqs %}<details class="faq"><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>{% endfor %}
+  </div>
+</section>
+
+{% if reviews|length %}
+<section class="section"><div class="wrap">
+  <h2>Customer reviews</h2>
+  <div class="cards">
+    {% for r in reviews %}
+    <figure class="card review"><div>{{ stars(r.rating) }}</div><blockquote><p>{{ r.body }}</p></blockquote><figcaption><strong>{{ r.author }}</strong></figcaption></figure>
+    {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="section alt"><div class="wrap">
+  <h2>Other appliances we repair</h2>
+  <p class="chips-links">{% for o in others %}<a href="/services/{{ o.slug }}">{{ o.name }}</a>{% endfor %}</p>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Fix your {{ s.name|lower }} without the guesswork</h2>
+    <p>Tell us what is happening and we will contact you to schedule a visit in Pittsburgh.</p>
+    <a class="btn btn-amber btn-lg" href="/request-repair?appliance={{ applianceFor(s.slug)|urlencode }}">Request a repair</a>
+  </div>
+</section>
+{% endblock %}

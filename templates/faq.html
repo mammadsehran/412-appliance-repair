@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>FAQ</span></nav>
+  <h1>Appliance repair questions, answered</h1>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  {% for f in faqs %}<details class="faq"><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>{% endfor %}
+  <p class="center"><a class="btn btn-primary" href="/request-repair">Request a repair</a></p>
+</div></section>
+{% endblock %}

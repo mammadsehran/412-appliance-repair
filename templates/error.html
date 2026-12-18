@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<section class="section"><div class="wrap narrow center">
+  <p class="eyebrow">{{ code }}</p>
+  <h1>{{ ('Page not found' if code == 404 else 'Something went wrong') }}</h1>
+  <p class="lead">{{ message }}</p>
+  <p><a class="btn btn-primary" href="/">Go to home page</a> <a class="btn btn-ghost" href="/request-repair">Request a repair</a></p>
+</div></section>
+{% endblock %}

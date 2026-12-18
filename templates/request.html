@@ -1,0 +1,82 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Request repair</span></nav>
+  <h1>Request an appliance repair</h1>
+  <p class="lead">Tell us what is going on. We will contact you to confirm a time. No payment is needed to submit.</p>
+</div></section>
+<section class="section"><div class="wrap two-col wide-left">
+  <form class="form card" method="post" action="/request-repair" novalidate data-once>
+    {% if errors.form %}<p class="alert error" role="alert">{{ errors.form }}</p>{% endif %}
+    <input type="hidden" name="_token" value="{{ token }}">
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" value="{{ values.name or '' }}" aria-invalid="{{ ('true' if errors.name else 'false') }}">
+        {% if errors.name %}<p class="err">{{ errors.name }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="(412) 555-0123" value="{{ values.phone or '' }}" aria-invalid="{{ ('true' if errors.phone else 'false') }}">
+        {% if errors.phone %}<p class="err">{{ errors.phone }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="email">Email <span class="opt">(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="120" value="{{ values.email or '' }}">
+        {% if errors.email %}<p class="err">{{ errors.email }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="zip">ZIP code</label>
+        <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="5" pattern="[0-9]{5}" placeholder="15213" value="{{ values.zip or '' }}">
+        {% if errors.zip %}<p class="err">{{ errors.zip }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="appliance">Appliance</label>
+        <select id="appliance" name="appliance" required>
+          <option value="">Choose&hellip;</option>
+          {% for o in options %}<option value="{{ o }}" {{ ('selected' if values.appliance == o else '') }}>{{ o }}</option>{% endfor %}
+        </select>
+        {% if errors.appliance %}<p class="err">{{ errors.appliance }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="brand">Brand <span class="opt">(optional)</span></label>
+        <input id="brand" name="brand" type="text" maxlength="60" placeholder="e.g. Whirlpool, LG" value="{{ values.brand or '' }}">
+      </div>
+    </div>
+    <div class="field">
+      <label for="problem">What is the problem?</label>
+      <textarea id="problem" name="problem" rows="5" required maxlength="1500" placeholder="For example: washer stops mid-cycle with an error code and water stays in the drum.">{{ values.problem or '' }}</textarea>
+      {% if errors.problem %}<p class="err">{{ errors.problem }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="preferred_time">Best time to visit</label>
+      <select id="preferred_time" name="preferred_time">
+        {% for t in times %}<option value="{{ t }}" {{ ('selected' if values.preferred_time == t else '') }}>{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field check">
+      <label><input type="checkbox" name="consent" value="on" {{ ('checked' if values.consent else '') }}> I agree to be contacted by phone, text or email about this request. See our <a href="/privacy">privacy policy</a>.</label>
+      {% if errors.consent %}<p class="err">{{ errors.consent }}</p>{% endif %}
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" type="submit">Send repair request</button>
+    <p class="muted small">Gas smell? Leave the home and call your gas utility or 911. Do not use this form for emergencies.</p>
+  </form>
+  <aside class="side">
+    <div class="card">
+      <h2 class="card-h">Prefer to call?</h2>
+      <p><a class="btn btn-ghost btn-block" href="tel:{{ B.phoneRaw }}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> {{ B.phone }}</a></p>
+      <p class="muted">{{ B.hoursText }}</p>
+      <ul class="mini">
+        {% if B.claims.upfrontPricing %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Price quoted before repair</li>{% endif %}
+        {% if B.claims.warranty %}<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> {{ B.claims.warrantyText }}</li>{% endif %}
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Your details are used only to handle your request</li>
+      </ul>
+    </div>
+  </aside>
+</div></section>
+{% endblock %}

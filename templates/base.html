@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+{% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+<link rel="canonical" href="{{ meta.canonical }}">
+{% if meta.noindex %}<meta name="robots" content="noindex, nofollow">
+{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% endif %}
+<meta name="theme-color" content="#0f2a43">
+<meta name="format-detection" content="telephone=yes">
+<meta property="og:site_name" content="{{ B.name }}">
+<meta property="og:type" content="{{ meta.ogType }}">
+<meta property="og:title" content="{{ meta.title }}">
+{% if meta.description %}<meta property="og:description" content="{{ meta.description }}">{% endif %}
+<meta property="og:url" content="{{ meta.canonical }}">
+<meta property="og:locale" content="en_US">
+{% if hasAsset('img/brand/og.png') %}<meta property="og:image" content="{{ abs('/static/img/brand/og.png') }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{ abs('/static/img/brand/og.png') }}">
+{% else %}<meta name="twitter:card" content="summary">{% endif %}
+<meta name="twitter:title" content="{{ meta.title }}">
+<meta name="geo.region" content="US-PA"><meta name="geo.placename" content="Pittsburgh">
+{# Favicons appear automatically once the approved logo files are copied into public/ (see README) #}
+{% if hasAsset('favicon.ico') %}<link rel="icon" href="/favicon.ico" sizes="48x48">{% endif %}
+{% if hasAsset('img/brand/favicon.svg') %}<link rel="icon" href="/static/img/brand/favicon.svg" type="image/svg+xml">{% endif %}
+{% if hasAsset('img/brand/favicon-32.png') %}<link rel="icon" href="/static/img/brand/favicon-32.png" type="image/png" sizes="32x32">{% endif %}
+{% if hasAsset('img/brand/apple-touch-icon.png') %}<link rel="apple-touch-icon" href="/static/img/brand/apple-touch-icon.png">{% endif %}
+{% if hasAsset('site.webmanifest') %}<link rel="manifest" href="/site.webmanifest">{% endif %}
+<link rel="stylesheet" href="/static/css/site.css?v={{ assetV }}">
+{% for o in ld %}<script type="application/ld+json">{{ jsonld(o) }}</script>
+{% endfor %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include 'partials/icons.html' %}
+{% include 'partials/header.html' %}
+<main id="main">
+
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      {% if hasAsset('img/brand/logo-dark.svg') %}<img class="foot-logo" src="/static/img/brand/logo-dark.svg" alt="{{ B.name }}" width="158" height="40" loading="lazy">{% else %}<p class="foot-brand">{{ B.name }}</p>{% endif %}
+      <p>Appliance repair in Pittsburgh, PA and surrounding Allegheny County communities.</p>
+      <p><a href="tel:{{ B.phoneRaw }}"><strong>{{ B.phone }}</strong></a><br><a href="mailto:{{ B.email }}">{{ B.email }}</a></p>
+      <p class="muted">{{ B.hoursText }}</p>
+      {% if B.street %}<p class="muted">{{ B.street }}, {{ B.city }}, {{ B.state }} {{ B.zip }}</p>{% endif %}
+    </div>
+    <div>
+      <p class="foot-h">Services</p>
+      <ul class="plain">
+        {% for s in services_nav %}<li><a href="/services/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Company</p>
+      <ul class="plain">
+        <li><a href="/request-repair">Request a repair</a></li>
+        <li><a href="/service-areas">Service areas</a></li>
+        <li><a href="/reviews">Customer reviews</a></li>
+        <li><a href="/about">About us</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>&copy; {{ year }} {{ B.legalName }}. All rights reserved. Brand names mentioned are trademarks of their respective owners; we are an independent repair company.</p>
+  </div>
+</footer>
+<div class="mobile-bar" role="region" aria-label="Quick contact">
+  <a class="btn btn-ghost" href="tel:{{ B.phoneRaw }}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
+  <a class="btn btn-primary" href="/request-repair">Request repair</a>
+</div>
+<button class="to-top" type="button" aria-label="Back to top" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<script src="/static/js/site.js?v={{ assetV }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}{% block content %}
+<section class="card narrow">
+  <p><span class="badge s-completed">On</span> Your account is protected with an authenticator app.</p>
+  {% for e in errors %}<p class="flash err" role="alert">{{ e }}</p>{% endfor %}
+  <h3>Replace authenticator (new phone)</h3>
+  <form method="post" action="{{ base }}/account/2fa/replace" class="stack" autocomplete="off">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label>Password<input type="password" name="password" required maxlength="300" autocomplete="current-password"></label>
+    <label>Current 6-digit code<input name="code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
+    <button class="btn" type="submit">Replace</button>
+  </form>
+  <p class="muted small">Lost your phone? Another user with the Users permission can reset your 2FA, or the server admin can run <code>node scripts/admin.js reset-2fa your@email</code>.</p>
+</section>
+{% endblock %}

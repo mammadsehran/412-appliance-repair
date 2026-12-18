@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Reviews</span></nav>
+  <h1>Customer reviews</h1>
+  {% if stats.count %}<p class="lead">{{ stars(stats.avg|round|int) }} <strong>{{ stats.avg }}</strong> out of 5 from {{ stats.count }} review{{ ('' if stats.count == 1 else 's') }}</p>
+  {% else %}<p class="lead">We are new to collecting reviews online. If we repaired your appliance, we would be grateful for your feedback.</p>{% endif %}
+</div></section>
+<section class="section"><div class="wrap two-col wide-left">
+  <div>
+    {% if reviews|length %}{% for r in reviews %}
+    <figure class="card review">
+      <div>{{ stars(r.rating) }} <span class="muted small">{{ r.created_at[:10] }}</span></div>
+      <blockquote><p>{{ r.body }}</p></blockquote>
+      <figcaption><strong>{{ r.author }}</strong>{% if r.city %}, {{ r.city }}{% endif %}{% if r.service %} &middot; {{ r.service }}{% endif %}</figcaption>
+      {% if r.reply %}<div class="reply"><strong>Reply from {{ B.name }}:</strong> {{ r.reply }}</div>{% endif %}
+    </figure>
+    {% endfor %}{% else %}<p class="muted">No published reviews yet.</p>{% endif %}
+  </div>
+  <aside class="side">
+    <form class="form card" method="post" action="/reviews#leave" id="leave" novalidate data-once>
+      <h2 class="card-h">Leave a review</h2>
+      {% if sent %}<p class="alert ok" role="status">Thank you! Your review will appear after we check it.</p>{% endif %}
+      {% if errors.form %}<p class="alert error" role="alert">{{ errors.form }}</p>{% endif %}
+      <input type="hidden" name="_token" value="{{ token }}">
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field"><label for="author">Your name</label><input id="author" name="author" maxlength="60" required value="{{ values.author or '' }}">{% if errors.author %}<p class="err">{{ errors.author }}</p>{% endif %}</div>
+      <fieldset class="field rating"><legend>Rating</legend>
+        {% for i in range(5, 0, -1) %}<input type="radio" id="r{{ i }}" name="rating" value="{{ i }}" {{ ('checked' if values.rating == i else '') }}><label for="r{{ i }}" title="{{ i }} star{{ ('s' if i > 1 else '') }}"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">{{ i }} stars</span></label>{% endfor %}
+        {% if errors.rating %}<p class="err">{{ errors.rating }}</p>{% endif %}
+      </fieldset>
+      <div class="field"><label for="service">Appliance <span class="opt">(optional)</span></label>
+        <select id="service" name="service"><option value="">&mdash;</option>{% for o in options %}<option value="{{ o }}" {{ ('selected' if values.service == o else '') }}>{{ o }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="body">Your review</label><textarea id="body" name="body" rows="5" maxlength="1200" required>{{ values.body or '' }}</textarea>{% if errors.body %}<p class="err">{{ errors.body }}</p>{% endif %}</div>
+      <button class="btn btn-primary btn-block" type="submit">Submit review</button>
+      <p class="muted small">Reviews are checked before they are published. Please only review a service you actually received.</p>
+    </form>
+  </aside>
+</div></section>
+{% endblock %}

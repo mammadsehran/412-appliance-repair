@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> {{ B.hoursText }} <span class="live" data-hours='{{ B.hours|tojson }}' hidden><i class="dot"></i><b></b></span></span>
+      <span class="topbar-right"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Serving Pittsburgh &amp; Allegheny County</span>
+    </div>
+  </div>
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="{{ B.name }} home">
+      {% if hasAsset('img/brand/logo.svg') %}
+        <img src="/static/img/brand/logo.svg" alt="{{ B.name }}" width="229" height="58">
+      {% else %}
+        <span class="brand-text"><svg class="ic brand-ic" aria-hidden="true"><use href="#i-wrench"/></svg><span><strong>412 Appliance Repair</strong><small>Pittsburgh, PA</small></span></span>
+      {% endif %}
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+      <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic ic-close" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul>
+        <li class="has-sub">
+          <a href="/#services">Services</a>
+          <ul class="sub">
+            {% for s in services_nav %}<li><a href="/services/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}
+          </ul>
+        </li>
+        <li><a href="/service-areas">Service areas</a></li>
+        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="tel:{{ B.phoneRaw }}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> {{ B.phone }}</a>
+        <a class="btn btn-primary" href="/request-repair">Request repair</a>
+      </div>
+    </nav>
+  </div>
+</header>

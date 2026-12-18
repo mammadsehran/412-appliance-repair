@@ -1,0 +1,38 @@
+{% extends 'admin/base.html' %}{% from 'admin/_macros.html' import pager with context %}{% block content %}
+<div class="toolbar">
+  <form class="filters" method="get" action="{{ base }}/requests">
+    <input type="search" name="q" placeholder="Search name, phone, ref, ZIP, problem" value="{{ f.q }}" aria-label="Search">
+    <select name="status" aria-label="Status">
+      <option value="">Active (hide spam)</option>
+      <option value="all" {{ ('selected' if f.status == 'all' else '') }}>All incl. spam</option>
+      {% for s in STATUSES %}<option value="{{ s }}" {{ ('selected' if f.status == s else '') }}>{{ STATUS_LABEL[s] }}{{ ((' (' ~ counts[s] ~ ')') if counts[s] else '') }}</option>{% endfor %}
+    </select>
+    <select name="appliance" aria-label="Appliance"><option value="">All appliances</option>{% for o in options %}<option {{ ('selected' if f.appliance == o else '') }}>{{ o }}</option>{% endfor %}</select>
+    <select name="range" aria-label="Date range"><option value="">All time</option>{% for d in ['7','30','90'] %}<option value="{{ d }}" {{ ('selected' if f.range == d else '') }}>Last {{ d }} days</option>{% endfor %}</select>
+    <button class="btn" type="submit">Filter</button>
+  </form>
+  {% if can('requests.export') %}<a class="btn" href="{{ base }}/requests.csv">Export CSV</a>{% endif %}
+</div>
+<div class="card flush">
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Received</th><th>Customer</th><th>Appliance</th><th>ZIP</th><th>Status</th><th>Assigned</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ fmtDT(r.created_at) }}<br><small class="muted">{{ r.ref }}</small></td>
+      <td><strong>{{ r.name }}</strong><br><a href="tel:{{ r.phone|digits }}">{{ r.phone }}</a></td>
+      <td>{{ r.appliance }}{% if r.brand %}<br><small class="muted">{{ r.brand }}</small>{% endif %}</td>
+      <td>{{ r.zip }}</td>
+      <td><span class="badge s-{{ r.status }}">{{ STATUS_LABEL[r.status] }}</span></td>
+      <td>{{ r.assignee or '-' }}</td>
+      <td><a class="btn small" href="{{ base }}/requests/{{ r.id }}">Open</a></td>
+    </tr>
+  {% endfor %}
+  {% if not rows|length %}<tr><td colspan="7" class="empty">No requests match.</td></tr>{% endif %}
+  </tbody>
+</table>
+</div>
+</div>
+{{ pager(pg, base ~ '/requests', qs) }}
+{% endblock %}

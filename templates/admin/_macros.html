@@ -1,0 +1,9 @@
+{% macro pager(pg, path, qs) %}
+{% if pg.pages > 1 %}
+<nav class="pager" aria-label="Pages">
+  {% if pg.page > 1 %}<a class="btn small" href="{{ path }}?{{ qs(page=pg.page - 1) }}">&larr; Prev</a>{% endif %}
+  <span>Page {{ pg.page }} of {{ pg.pages }} ({{ pg.total }})</span>
+  {% if pg.page < pg.pages %}<a class="btn small" href="{{ path }}?{{ qs(page=pg.page + 1) }}">Next &rarr;</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

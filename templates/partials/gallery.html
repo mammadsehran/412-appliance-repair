@@ -1,0 +1,12 @@
+{# "Recent work" gallery: renders ONLY when you have added real photos named work-1 ... work-6 in public/img/photos/ #}
+{% set gal = galleryPhotos() %}{% if gal|length %}
+<section class="section">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <p class="sub-lead">Real repairs from real Pittsburgh homes.</p>
+    <div class="gallery">
+      {% for g in gal %}<figure>{{ g.html|safe }}</figure>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

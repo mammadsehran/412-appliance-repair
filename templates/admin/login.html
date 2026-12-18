@@ -1,0 +1,16 @@
+{% extends 'admin/bare.html' %}{% block content %}
+<main class="auth">
+  <form class="auth-card" method="post" action="{{ base }}/login" autocomplete="on">
+    <h1>Sign in</h1>
+    <p class="muted">{{ B.name }} admin</p>
+    {% if error %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username" required maxlength="200" value="{{ email }}" autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="300">
+    <button class="btn primary block" type="submit">Sign in</button>
+    <p class="muted small">Protected area. Activity is logged.</p>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Appliance Medic"><title>Appliance Medic</title><path d="M32 2.500 58 11.500V31c0 16-11.500 26.500-26 31.500C17.500 57.500 6 47 6 31V11.500Z" fill="#0f2a43"/>
+<g transform="translate(32 24.500) rotate(45)">
+  <circle cx="0" cy="-8.600" r="9.800" fill="#ffffff"/>
+  <rect x="-3.700" y="-21" width="7.400" height="10.600" fill="#0f2a43"/>
+  <rect x="-3.500" y="-3" width="7" height="18.500" rx="3.500" fill="#ffffff"/>
+</g>
+<path d="M13.500 46.500H23l4-8.500 5.500 17 4.800-12.500 2.400 4H50.500" fill="none" stroke="#f5a623" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
